@@ -1,0 +1,13 @@
+# Godot editor/import cache
+/.godot/
+
+# Native build outputs. Keep the bundled Windows x86_64 DLL tracked.
+/native/build/
+/native/bin/*.so
+/native/bin/*.dylib
+/native/bin/*.pdb
+
+# Local editor and native build products
+*.sln
+*.vcxproj*
+*.user

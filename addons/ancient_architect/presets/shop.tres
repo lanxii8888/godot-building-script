@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/ancient_architect/building_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+building_name = "锦绣坊"
+style = 1
+width = 7
+depth = 6
+height = 5
+floors = 1
+bays = 3
+roof_upturn = 0.39
+show_sign = true
+show_lanterns = true

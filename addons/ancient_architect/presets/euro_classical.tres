@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/ancient_architect/building_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+building_name = "晨曦宫馆"
+style = 5
+width = 22
+depth = 14
+height = 15
+floors = 3
+bays = 9
+show_sign = false
+show_lanterns = true
+roof_form = 1
+window_shape = 1
+roof_ratio = 0.18
+tower_ratio = 0
+dome_radius = 0.2
+ornament = 2
+window_ratio = 0.48
+show_dormers = true
+show_balustrade = true
+show_pediment = true
+facade_projection = 0.55
+column_style = 2
+show_chimneys = true
+wall_color = Color(0.772549, 0.701961, 0.596078, 1)
+roof_color = Color(0.266667, 0.407843, 0.372549, 1)
+trim_color = Color(0.898039, 0.854902, 0.764706, 1)

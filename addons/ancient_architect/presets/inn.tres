@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/ancient_architect/building_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+building_name = "青崖客栈"
+style = 0
+width = 11
+depth = 8
+height = 8
+floors = 2
+bays = 5
+roof_upturn = 0.5
+show_sign = true
+show_lanterns = true

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/ancient_architect/building_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+building_name = "星穹博物馆"
+style = 6
+width = 23
+depth = 17
+height = 22
+floors = 3
+bays = 9
+show_sign = false
+show_lanterns = true
+roof_form = 0
+window_shape = 1
+roof_ratio = 0.14
+tower_ratio = 0.4
+dome_radius = 0.24
+ornament = 2
+window_ratio = 0.52
+show_dormers = true
+show_balustrade = true
+show_pediment = true
+facade_projection = 0.65
+column_style = 2
+show_chimneys = false
+wall_color = Color(0.784314, 0.721569, 0.615686, 1)
+roof_color = Color(0.341176, 0.474510, 0.462745, 1)
+trim_color = Color(0.890196, 0.835294, 0.725490, 1)

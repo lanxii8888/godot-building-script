@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/ancient_architect/building_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+building_name = "银钟市政厅"
+style = 7
+width = 23
+depth = 13
+height = 25
+floors = 3
+bays = 9
+show_sign = false
+show_lanterns = true
+roof_form = 2
+window_shape = 2
+roof_ratio = 0.19
+tower_ratio = 0.43
+dome_radius = 0.18
+ornament = 2
+window_ratio = 0.47
+show_dormers = true
+show_balustrade = false
+show_pediment = false
+facade_projection = 0.42
+column_style = 0
+show_chimneys = true
+wall_color = Color(0.658824, 0.662745, 0.623529, 1)
+roof_color = Color(0.207843, 0.270588, 0.301961, 1)
+trim_color = Color(0.819608, 0.807843, 0.752941, 1)

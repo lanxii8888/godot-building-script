@@ -1,0 +1,11 @@
+# Godot-generated editor/import cache
+/.godot/
+*.import
+
+# Local test and build output
+/.validation/
+/build/
+/addons/ancient_architect/native/build/
+*.pdb
+
+# Keep the bundled Windows x64 DLL and portable resource UID files tracked.

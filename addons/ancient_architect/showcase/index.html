@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ancient Architect 使用说明与测试报告</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101514;
+      --panel: #171e1c;
+      --panel-soft: #1b2421;
+      --ink: #eee9dd;
+      --muted: #b2b8ae;
+      --line: #394440;
+      --gold: #d8b777;
+      --jade: #85aa98;
+      --good: #9fd0a9;
+      --warn: #e7c47e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.7 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    a { color: var(--gold); text-underline-offset: .2em; }
+    a:hover { color: #f2d99f; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    header {
+      padding: 58px 0 42px;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at 78% 8%, #344940 0, #202b27 33%, var(--bg) 76%);
+    }
+    .eyebrow { color: var(--jade); font-size: .82rem; letter-spacing: .13em; }
+    h1 { margin: 12px 0 10px; max-width: 850px; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.2; font-weight: 650; }
+    header p { max-width: 760px; margin: 0; color: var(--muted); }
+    .pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .pills span { border: 1px solid #536158; border-radius: 99px; padding: 4px 11px; color: #e1e3d9; font-size: .85rem; }
+    nav { border-bottom: 1px solid var(--line); background: #141a18; }
+    nav .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 12px 0; }
+    nav a { color: #d9dfd5; text-decoration: none; font-size: .92rem; }
+    main { padding: 32px 0 55px; }
+    section { margin: 0 0 34px; scroll-margin-top: 22px; }
+    h2 { margin: 0 0 12px; font-size: 1.55rem; }
+    h3 { margin: 0 0 8px; font-size: 1.08rem; color: #f1e5ca; }
+    p { margin: 8px 0 12px; }
+    .muted, .sub { color: var(--muted); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(250px, .8fr); gap: 18px; align-items: stretch; }
+    figure, .card, .callout, .table-wrap { margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+    figure img { display: block; width: 100%; height: 100%; min-height: 290px; object-fit: contain; background: #cbd5d0; }
+    figcaption { padding: 10px 14px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+    .hero figure { display: flex; flex-direction: column; }
+    .hero figure img { flex: 1; }
+    .summary { padding: 20px; }
+    .summary dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; margin: 15px 0 0; }
+    .summary dt { color: var(--muted); }
+    .summary dd { margin: 0; text-align: right; color: #f0e7d5; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .card { padding: 18px; }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+    ol, ul { padding-left: 1.35em; }
+    li { padding-left: .15em; margin: 5px 0; }
+    .steps { counter-reset: step; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .step { padding: 17px 18px 17px 55px; position: relative; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; left: 17px; top: 17px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #33483e; color: #d9eadb; font-weight: 700; }
+    .step strong { display: block; color: #f2e7cf; }
+    .step span { color: var(--muted); font-size: .94rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 630px; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: #e8d6ad; background: #202a26; font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    .status { white-space: nowrap; color: var(--good); font-weight: 650; }
+    .callout { padding: 17px 19px; border-left: 4px solid var(--warn); background: #211f18; }
+    .callout strong { color: #f3d590; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; display: block; background: #cbd5d0; }
+    .gallery figcaption strong { display: block; color: #f2e5c9; }
+    code, pre { font-family: Consolas, "Cascadia Code", monospace; }
+    code { color: #e7d59f; overflow-wrap: anywhere; }
+    pre { overflow-x: auto; margin: 12px 0 0; padding: 16px; border: 1px solid var(--line); border-radius: 9px; background: #101513; color: #d7e1d8; font-size: .87rem; line-height: 1.55; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 18px 0 30px; font-size: .9rem; }
+    @media (max-width: 760px) {
+      header { padding-top: 42px; }
+      .hero, .grid, .steps, .gallery { grid-template-columns: 1fr; }
+      .hero figure img { min-height: 220px; }
+      .summary dl { grid-template-columns: 1fr; gap: 2px; }
+      .summary dd { text-align: left; margin-bottom: 7px; }
+    }
+    @media print {
+      :root { color-scheme: light; --bg: white; --panel: white; --ink: #151515; --muted: #444; --line: #bbb; --gold: #674b13; --jade: #315c48; }
+      body { background: white; color: #151515; }
+      header { background: #f0f2ed; }
+      nav { display: none; }
+      .card, figure, .table-wrap { break-inside: avoid; }
+      a { color: #533b0d; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">ANCIENT ARCHITECT · GODOT 4.7 · 2026-12-26</div>
+      <h1>使用说明与测试报告</h1>
+      <p>Ancient Architect 是一个可单独复制到 Godot 项目的古建筑程序化生成插件。用户通过编辑器面板调整建筑配方，生成的构件保留为普通场景节点，可继续在场景树、检查器和 3D 视口中编辑。</p>
+      <div class="pills"><span>C++ GDExtension 几何后端</span><span>八种内置预设</span><span>中式与欧式建筑族</span><span>可保存配方与烘焙场景</span><span>Windows x64 已验证</span></div>
+    </div>
+  </header>
+  <nav aria-label="页面目录"><div class="wrap">
+    <a href="#overview">概览</a><a href="#install">安装与使用</a><a href="#parameters">参数</a><a href="#editing">编辑与烘焙</a><a href="#tests">测试报告</a><a href="#limits">已知范围</a>
+  </div></nav>
+  <main class="wrap">
+    <section id="overview">
+      <div class="hero">
+        <figure><img src="../screenshots/first-render.png" alt="Ancient Architect 生成的两层青崖客栈预览"><figcaption>Godot 4.7 实机截图 · 青崖客栈 · C++ 生成几何</figcaption></figure>
+        <div class="card summary">
+          <h2>插件概览</h2>
+          <p class="sub">当前交付为可运行原型，验证重点是参数化生成、Godot 节点级编辑和场景独立性。</p>
+          <dl>
+            <dt>Godot 兼容声明</dt><dd>最低 4.7</dd>
+            <dt>本次验证平台</dt><dd>Windows x64</dd>
+            <dt>内置建筑预设</dt><dd>8 种</dd>
+            <dt>烘焙场景网格数</dt><dd>447</dd>
+            <dt>DLL SHA-256</dt><dd><code>F5C57291…C4D44FFE</code></dd>
+          </dl>
+          <p class="sub">完整哈希见 <a href="../native/BUILD-VALIDATION.md">构建验证记录</a>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>安装与使用</h2>
+      <div class="steps">
+        <div class="step"><strong>复制插件目录</strong><span>将 <code>ancient_architect</code> 整个文件夹复制到目标项目的 <code>addons/</code> 目录。Windows x64 随包 DLL 位于 <code>native/bin/</code>。</span></div>
+        <div class="step"><strong>启用插件</strong><span>在 Godot 打开「项目 → 项目设置 → 插件」，启用 Ancient Architect。首次导入时等待资源扫描和 GDExtension 加载完成。</span></div>
+        <div class="step"><strong>打开 3D 场景并选预设</strong><span>当前编辑场景根节点需要是 <code>Node3D</code>。在右侧「Ancient Architect」停靠面板载入五种中式预设，或欧式古典宫馆、穹顶公共建筑和哥特市政建筑预设。</span></div>
+        <div class="step"><strong>生成并继续编辑</strong><span>调节参数后点「生成到当前场景」。生成节点会加入当前场景并选中，可保存场景，也可保存参数配方供再次载入。</span></div>
+      </div>
+      <div class="callout" style="margin-top:14px"><strong>加载失败时</strong> 检查 Godot 是否为 4.7，平台与 DLL 是否匹配，并查看编辑器输出中的 GDExtension 错误。当前插件不会在原生库不可用时静默改用另一套生成器。</div>
+    </section>
+
+    <section id="parameters">
+      <h2>可调参数</h2>
+      <p class="sub">面板参数直接构成建筑配方。尺寸单位为米，X 为建筑宽度，+Z 为正立面，Y 轴向上。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>类别</th><th>参数</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>体量</td><td>建筑名称、建筑类型、面宽、进深、总高、层数、开间</td><td>调整建筑基本轮廓、层数与正立面分格。</td></tr>
+          <tr><td>屋面</td><td>飞檐起翘、檐口出挑、瓦垄间距、屋面曲率</td><td>控制屋顶比例与曲面瓦面形态。</td></tr>
+          <tr><td>结构细节</td><td>回廊深度、柱宽、台基、招牌、灯笼</td><td>控制回廊、柱件、台基和装饰构件的尺寸或显隐。</td></tr>
+          <tr><td>生成与碰撞</td><td>材质种子、占地碰撞</td><td>选择程序材质变化，并创建或移除占地碰撞体。</td></tr>
+          <tr><td>欧式屋顶</td><td>四坡、孟莎、双坡、平屋顶，屋顶高度比例，老虎窗，烟囱</td><td>切换屋顶轮廓和附属构件。穹顶预设还可调穹顶半径与塔楼高度比例。</td></tr>
+          <tr><td>欧式立面</td><td>矩形窗、圆拱窗、尖拱窗，窗宽比例，柱式，立面出挑，入口山花</td><td>控制立面开口、简化多立克/科林斯柱式、中央入口和顶部装饰。</td></tr>
+          <tr><td>欧式外观</td><td>墙体、屋顶、线脚颜色，装饰等级，女儿墙栏杆</td><td>调节主材色、装饰密度和顶部栏杆。欧式参数仅在欧式风格下显示。</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="editing">
+      <h2>构件编辑、实时更新与烘焙</h2>
+      <div class="grid">
+        <article class="card"><h3>节点级调整</h3><p>生成结果是普通 Godot 节点。梁柱、立面开间、窗格、栏杆、灯笼、屋面分段等构件按类别命名，可在场景树中选中后使用检查器或 3D 操纵器调整位置、旋转、缩放、显隐和材质覆盖。匾额文字也可以单独修改。</p></article>
+        <article class="card"><h3>实时重建保留项</h3><p>勾选「实时更新选中建筑」后，改参会重建当前选中的插件建筑。当前实现按构件路径匹配新旧节点，尽力保留根节点和匹配构件的局部变换、显隐、材质覆盖、匾额文字、额外用户子节点及手动调整过的碰撞盒尺寸。</p></article>
+        <article class="card"><h3>配方与撤销</h3><p>「保存配方」和「读取配方」使用 <code>.tres</code> 资源。生成与参数更新进入 Godot 编辑器 Undo/Redo。修改层数或开间会改变构件集合，建议先保存场景或烘焙重要版本。</p></article>
+        <article class="card"><h3>烘焙独立场景</h3><p>「烘焙独立场景…」会把当前建筑保存为 <code>.scn</code>。烘焙结果不再依赖插件或 GDExtension，也不再保留可供插件读取的配方元数据。</p></article>
+      </div>
+      <div class="callout" style="margin-top:14px"><strong>重建边界</strong> 手动改名、删除或重新排列生成构件后，实时重建无法保证把编辑映射到新构件。改变层数或开间数时，部分旧构件会消失。改变建筑占地后，请重新核对手动编辑过的碰撞盒尺寸。</div>
+    </section>
+
+    <section id="tests">
+      <h2>测试报告</h2>
+      <p class="sub">验证日期为 2026-12-26。将隔离宿主工程的 Godot feature 标记同步为 4.7 后重新运行了下列测试。自动断言与截图观察分别列出。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>测试项</th><th>结果</th><th>覆盖内容</th><th>证据</th></tr></thead>
+        <tbody>
+          <tr><td>中式生成器回归</td><td class="status">通过</td><td>客栈、商铺、楼阁、民居、厅堂均生成成功；检查网格数组、法线、顶点、边界高度、构件和碰撞。</td><td><a href="../tests/test_generator.gd">测试脚本</a></td></tr>
+          <tr><td>欧式风格组合</td><td class="status">通过</td><td>29 组用例覆盖三种预设、四种屋顶与三种窗型组合、单层和五层边界、低塔楼比例、浅屋顶烟囱、屋顶外法线与坡度、屋脊范围、正背立面山墙位置和法线、稳定节点编辑保留及配方烘焙。</td><td><a href="../tests/test_european.gd">测试脚本</a></td></tr>
+          <tr><td>编辑器集成</td><td class="status">断言通过</td><td>生成入场景、根节点位置、构件和分组变换/显隐、材质覆盖、匾额文字、自定义子节点、碰撞开关、Undo/Redo、保存重载和烘焙。</td><td><a href="../tests/test_editor.gd">测试脚本</a></td></tr>
+          <tr><td>无插件烘焙加载</td><td class="status">通过</td><td>在未加载 AncientNativeGenerator 的独立工程中加载古典宫馆、穹顶公共建筑、哥特市政建筑，分别检查 817、969、657 个 MeshInstance3D、玻璃构件以及配方和构件默认值元数据清除。</td><td>历史隔离验证记录</td></tr>
+          <tr><td>预设外观截图</td><td class="status">已检查</td><td>Godot 实机重新生成八种预设截图，图片文件可打开。</td><td>历史隔离验证记录</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 style="margin-top:20px">可复现的命令</h3>
+      <p class="sub">在 Windows PowerShell 中使用 Godot 4.7 Console。欧式专项测试命令如下，原五种预设回归脚本为 <code>test_generator.gd</code>，编辑器集成脚本为 <code>test_editor.gd</code>。</p>
+      <pre>$godot = 'C:/Tools/Godot/Godot_v4.7-stable_win64_console.exe'
+&amp; $godot --headless --editor --path . --quit
+&amp; $godot --headless --path . --script res://addons/ancient_architect/tests/test_generator.gd
+&amp; $godot --headless --path . --script res://addons/ancient_architect/tests/test_european.gd
+&amp; $godot --headless --editor --path . --script res://addons/ancient_architect/tests/test_editor.gd</pre>
+
+      <div class="callout" style="margin-top:14px"><strong>测试退出提示</strong> 编辑器集成脚本的功能断言通过并输出 <code>EDITOR PASS</code>。Godot 4.7 在 headless editor 退出时仍报告 RID 与 ObjectDB 清理警告。现有记录不足以把这些退出警告归因于插件，因此这里作为待调查项保留。</div>
+    </section>
+
+    <section id="gallery">
+      <h2>中式预设预览</h2>
+      <p class="sub">图片来自 Godot 截图，用于展示生成轮廓与构件拆分。</p>
+      <div class="gallery">
+        <figure><img src="../screenshots/shop.png" alt="锦绣坊商铺预览"><figcaption><strong>锦绣坊 · 商铺</strong>带门面、雨棚与店铺构件。</figcaption></figure>
+        <figure><img src="../screenshots/tower.png" alt="望月阁楼阁预览"><figcaption><strong>望月阁 · 楼阁</strong>多层楼阁与逐层回廊。</figcaption></figure>
+        <figure><img src="../screenshots/house.png" alt="青溪居民居预览"><figcaption><strong>青溪居 · 民居</strong>单层住居体量与独立屋面部件。</figcaption></figure>
+        <figure><img src="../screenshots/hall.png" alt="听雨堂厅堂预览"><figcaption><strong>听雨堂 · 厅堂</strong>较宽开间、台基与檐下构件。</figcaption></figure>
+      </div>
+      <h3 style="margin-top:20px">欧式建筑族</h3>
+      <div class="gallery">
+        <figure><img src="../screenshots/euro_classical.png" alt="古典欧式宫馆预览，具有石材立面、拱窗、柱式和孟莎屋顶"><figcaption><strong>晨曦宫馆 · 欧式古典</strong>分层石墙、圆拱窗、线脚、柱式与孟莎屋顶。</figcaption></figure>
+        <figure><img src="../screenshots/euro_domed.png" alt="欧式穹顶博物馆预览"><figcaption><strong>星穹博物馆 · 欧式穹顶</strong>中央穹顶、拱窗、柱廊和对称屋顶。</figcaption></figure>
+        <figure><img src="../screenshots/euro_gothic.png" alt="欧式哥特市政厅预览，具有尖拱窗和中央尖塔"><figcaption><strong>银钟市政厅 · 欧式哥特</strong>尖拱窗、中心塔楼尖顶和双坡屋顶。</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>兼容范围与已知限制</h2>
+      <div class="grid">
+        <article class="card"><h3>已验证环境</h3><ul><li>Godot 4.7 stable，Windows x64。</li><li>随包 DLL 的 SHA-256 为 <code>F5C57291D2539149A02676857074B2E378B07E2DB26E5343D9819A7BC4D44FFE</code>。</li><li>隔离宿主工程的 <code>config/features</code> 已标记为 4.7。</li></ul></article>
+        <article class="card"><h3>兼容性边界</h3><ul><li>Linux、macOS、其他 CPU 架构和其他 Godot 版本未做验证。</li><li>当前机器未安装 CMake，CMake 构建入口尚未执行。</li><li>代码按 MIT 许可证提供，发布者仍应核对版权归属。</li></ul></article>
+        <article class="card"><h3>视觉阶段</h3><p>当前仍是可编辑程序几何原型。重复开间和程序化线脚较明显，复杂雕塑、纹样及材质细节仍可扩充，整体未达到参考 P3 样板的完整美术完成度。三种欧式预设约有 6.9 万至 10 万个三角形和 657 至 969 个网格，尚未验证整张地图大规模布置的性能。</p></article>
+        <article class="card"><h3>工程入口</h3><div class="links"><a href="../README.md">插件 README</a><a href="../native/README.md">C++ 后端构建说明</a><a href="../CONTRIBUTING.md">贡献说明</a><a href="../LICENSE">MIT 许可证</a></div></article>
+      </div>
+    </section>
+    <section id="references">
+      <h2>欧式建筑参考与实现范围</h2>
+      <p class="sub">参考用户提供的四张建筑照片，实现对称开间、石材立面、层间线脚、拱窗、穹顶、孟莎屋顶和街道正面山墙等程序构件，并形成三个可组合的参数预设。当前没有逐栋复刻照片中的建筑，也没有把参考照片作为插件贴图分发。</p>
+      <div class="links"><a href="https://www.pexels.com/zh-cn/photo/5435000/">参考照片 5435000</a><a href="https://www.pexels.com/zh-cn/photo/29686877/">参考照片 29686877</a><a href="https://www.pexels.com/zh-cn/photo/7478428/">参考照片 7478428</a><a href="https://www.pexels.com/zh-cn/photo/5413661/">参考照片 5413661</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap">Ancient Architect · 使用说明与测试报告 · 2026-12-26</div></footer>
+</body>
+</html>
